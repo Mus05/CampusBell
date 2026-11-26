@@ -1,0 +1,6 @@
+{
+  "name": "CampusBell",
+  "description": "Offline university class schedule with automatic lecture notifications and a home screen timetable widget.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
