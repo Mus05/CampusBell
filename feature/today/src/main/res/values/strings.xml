@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_today_title">Today</string>
+    <string name="feature_today_placeholder">Your next class and nearest deadlines will appear here.</string>
+</resources>

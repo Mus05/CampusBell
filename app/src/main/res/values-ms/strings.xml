@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_today">Hari ini</string>
+    <string name="tab_timetable">Jadual</string>
+    <string name="tab_tasks">Tugasan</string>
+    <string name="tab_settings">Tetapan</string>
+</resources>

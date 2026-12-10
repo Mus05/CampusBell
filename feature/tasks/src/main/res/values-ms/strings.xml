@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_tasks_title">Tugasan</string>
+    <string name="feature_tasks_placeholder">Tugasan, kuiz dan peperiksaan akan dipaparkan di sini.</string>
+</resources>

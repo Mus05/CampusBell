@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_timetable_title">Jadual</string>
+    <string name="feature_timetable_placeholder">Jadual mingguan anda akan dipaparkan di sini.</string>
+</resources>

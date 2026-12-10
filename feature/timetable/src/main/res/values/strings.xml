@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_timetable_title">Timetable</string>
+    <string name="feature_timetable_placeholder">Your weekly timetable will appear here.</string>
+</resources>

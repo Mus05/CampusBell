@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_today_title">Hari ini</string>
+    <string name="feature_today_placeholder">Kelas seterusnya dan tarikh akhir terdekat akan dipaparkan di sini.</string>
+</resources>
