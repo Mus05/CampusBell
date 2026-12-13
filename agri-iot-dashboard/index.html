@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaniSmart · Dashboard IoT Pertanian (Mockup)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" data-icon="leaf"></span>
+      <div><strong>TaniSmart</strong><small>IoT Farm Monitor</small></div>
+    </div>
+    <nav>
+      <a class="active" href="#"><span data-icon="grid"></span>Dashboard</a>
+      <a href="#"><span data-icon="map"></span>Peta Lahan</a>
+      <a href="#"><span data-icon="chip"></span>Sensor &amp; Node</a>
+      <a href="#"><span data-icon="drop"></span>Irigasi</a>
+      <a href="#"><span data-icon="chart"></span>Laporan</a>
+      <a href="#"><span data-icon="bell"></span>Notifikasi<em id="navBadge">3</em></a>
+      <a href="#"><span data-icon="gear"></span>Pengaturan</a>
+    </nav>
+    <div class="side-card">
+      <span class="pill ok"><i></i>Gateway online</span>
+      <p>LoRaWAN · 6 node aktif<br>Sinkron terakhir <b id="syncAgo">0 dtk</b> lalu</p>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" data-icon="menu"></button>
+      <div class="title">
+        <h1>Ringkasan Lahan</h1>
+        <p><span data-icon="pin" class="inline"></span>Kebun Hortikultura Lembang · Greenhouse 2 &amp; Lahan Terbuka</p>
+      </div>
+      <div class="top-actions">
+        <div class="clock"><b id="clockTime">--:--:--</b><small id="clockDate">—</small></div>
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti tema" data-icon="moon"></button>
+        <div class="avatar" title="Pak Darmawan">PD</div>
+      </div>
+    </header>
+
+    <div class="mock-banner"><span data-icon="info" class="inline"></span>Mockup — seluruh data pada halaman ini adalah simulasi, bukan dari sensor sungguhan.</div>
+
+    <!-- KPI -->
+    <section class="kpis" id="kpis"></section>
+
+    <!-- Chart + Tank + Weather -->
+    <section class="row r2">
+      <article class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h2>Tren Sensor</h2>
+            <p id="chartSub">Rata-rata seluruh node</p>
+          </div>
+          <div class="seg-group">
+            <div class="seg" id="metricSeg" role="tablist">
+              <button class="on" data-m="moisture">Tanah</button>
+              <button data-m="temp">Suhu</button>
+              <button data-m="hum">Udara</button>
+            </div>
+            <div class="seg" id="rangeSeg" role="tablist">
+              <button class="on" data-r="24">24 jam</button>
+              <button data-r="168">7 hari</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+        <div class="chart-foot" id="chartFoot"></div>
+      </article>
+
+      <div class="stack">
+        <article class="card tank-card">
+          <div class="card-head"><div><h2>Tangki Air</h2><p>Reservoir utama 5.000 L</p></div><span class="pill" id="tankPill">Normal</span></div>
+          <div class="tank-body">
+            <div class="tank">
+              <div class="water" id="water"><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z"/></svg></div>
+              <b id="tankPct">68%</b>
+            </div>
+            <ul class="tank-meta">
+              <li><span>Volume</span><b id="tankL">3.400 L</b></li>
+              <li><span>Debit pompa</span><b id="flow">0 L/mnt</b></li>
+              <li><span>Est. habis</span><b id="tankEta">—</b></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card weather-card">
+          <div class="card-head"><div><h2>Cuaca Lokal</h2><p>Stasiun mini · diperbarui 5 mnt lalu</p></div></div>
+          <div class="weather">
+            <span class="w-ico" data-icon="cloudsun"></span>
+            <div><b>26°C</b><small>Berawan sebagian</small></div>
+            <ul>
+              <li><span data-icon="wind" class="inline"></span>12 km/j</li>
+              <li><span data-icon="drop" class="inline"></span>Hujan 30%</li>
+              <li><span data-icon="sun" class="inline"></span>UV 7</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Map + Controls + Alerts -->
+    <section class="row r3">
+      <article class="card map-card">
+        <div class="card-head">
+          <div><h2>Peta Kelembapan Lahan</h2><p>24 zona · klik zona untuk detail</p></div>
+          <div class="legend"><span>Kering</span><i class="grad"></i><span>Basah</span></div>
+        </div>
+        <div class="zones" id="zones"></div>
+        <div class="zone-detail" id="zoneDetail">Pilih zona pada peta.</div>
+      </article>
+
+      <article class="card ctrl-card">
+        <div class="card-head"><div><h2>Kontrol Perangkat</h2><p>Aktuator terhubung</p></div></div>
+        <label class="auto-row">
+          <div><b>Mode Otomatis</b><small>Pompa menyala bila kelembapan &lt; <span id="thr">40</span>%</small></div>
+          <span class="switch"><input type="checkbox" id="autoMode" checked><i></i></span>
+        </label>
+        <ul class="devices" id="devices"></ul>
+        <div class="thr-row">
+          <label for="thrRange">Ambang kelembapan tanah</label>
+          <input type="range" id="thrRange" min="20" max="60" value="40">
+        </div>
+      </article>
+
+      <article class="card alert-card">
+        <div class="card-head"><div><h2>Aktivitas &amp; Peringatan</h2><p>Log terbaru</p></div><button class="link" id="clearLog">Bersihkan</button></div>
+        <ul class="alerts" id="alerts"></ul>
+      </article>
+    </section>
+
+    <!-- Nodes table -->
+    <section class="card nodes-card">
+      <div class="card-head"><div><h2>Status Node Sensor</h2><p>6 perangkat LoRa di lapangan</p></div><span class="pill ok" id="nodeSummary"><i></i>6 online</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Node</th><th>Zona</th><th>Jenis</th><th>Baterai</th><th>Sinyal</th><th>Terakhir</th><th>Status</th></tr></thead>
+          <tbody id="nodeRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>© 2026 TaniSmart · Mockup dashboard — HTML, CSS &amp; JavaScript murni</footer>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="script.js"></script>
+</body>
+</html>
