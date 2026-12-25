@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muat turun app</title>
+<meta name="description" content="Muat turun APK versi terkini untuk Android.">
+
+<script>
+/* ============================================================
+   UBAH DI SINI SAHAJA
+   Tambah app baru: salin satu blok { ... } dan tukar isinya.
+   Pautan terus ke satu app: index.html#id  (contoh: #nota)
+
+   DUA CARA LETAK APK:
+   A) GitHub Releases (disyorkan): isi repo: "username/nama-repo".
+      Versi, saiz, tarikh, nota dan pautan APK dikemas kini sendiri
+      setiap kali anda terbitkan release baru. Repo mesti public.
+   B) Manual: biarkan repo: "" dan isi apk, versi, saiz, tarikh, nota.
+   ============================================================ */
+const PEMBANGUN = "Nama Anda";
+const EMEL = "";                       // contoh: "saya@contoh.com"
+
+const APPS = [
+  {
+    id: "nota",
+    nama: "Nota Pantas",               // CONTOH: tukar dengan app anda
+    ayat: "Tulis nota dalam beberapa saat dan cari semula bila perlu.",
+    warna: "#1f4fd8",                  // warna utama app
+    ikon: "",                          // contoh: "ikon.png" (kosong = huruf pertama)
+    skrin: "",                         // contoh: "skrin.png" (tangkapan skrin telefon)
+    android: "Android 7.0 ke atas",
+    ciri: [
+      ["Buka dan terus tulis", "Tiada akaun perlu dibuat sebelum mula."],
+      ["Carian pantas", "Cari ikut tajuk atau isi nota."],
+      ["Guna tanpa internet", "Nota disimpan dalam telefon anda."]
+    ],
+    repo: "",                          // cara A
+    apk: "",                           // cara B, contoh: "nota.apk"
+    versi: "1.0", saiz: "", tarikh: "",
+    nota: "Keluaran pertama."
+  },
+  {
+    id: "belanja",
+    nama: "Kira Belanja",              // CONTOH
+    ayat: "Catat duit keluar setiap hari dan lihat jumlah bulan ini.",
+    warna: "#f2b51d",
+    ikon: "", skrin: "",
+    android: "Android 7.0 ke atas",
+    ciri: [
+      ["Catat ikut kategori", "Makan, minyak, bil dan lain-lain."],
+      ["Jumlah bulanan", "Lihat ke mana duit anda pergi."],
+      ["Had belanja", "Tetapkan had untuk setiap bulan."]
+    ],
+    repo: "", apk: "",
+    versi: "1.0", saiz: "", tarikh: "",
+    nota: "Keluaran pertama."
+  }
+];
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151517);--ink:light-dark(#17171a,#f3f3f1);--dim:light-dark(#57575e,#b3b3b8);--line:light-dark(#dcdce0,#38383d);--app:#1f4fd8;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.3}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+.dim{color:var(--dim)}
+
+#hero{background:var(--app);color:var(--on);padding-bottom:0;overflow:hidden}
+#hero .in{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.copy{padding-bottom:clamp(40px,6vw,80px)}
+.copy>p{font-size:20px;line-height:1.45;max-width:32ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 30px;margin-top:30px;border-radius:14px;background:var(--on);color:var(--off);font-size:19px;font-weight:700;text-decoration:none}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.btn[aria-disabled]{opacity:.65;cursor:not-allowed;text-decoration:none}
+.copy>.meta{font-size:16px;margin-top:16px;max-width:none}
+
+.phone{width:min(300px,76vw);height:470px;margin:0 auto;background:#101012;border-radius:44px 44px 0 0;padding:11px 11px 0;box-shadow:inset 0 0 0 2px #48484d}
+.screen{position:relative;height:100%;border-radius:34px 34px 0 0;overflow:hidden;background:#fff;color:#17171a;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
+.screen::before{content:"";position:absolute;z-index:1;top:13px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#101012}
+.screen>img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.screen b{font-size:23px;padding:0 16px}
+.icon{display:grid;place-items:center;flex:none;width:112px;height:112px;border-radius:26%;background:var(--c);color:var(--t);font-size:58px;font-weight:700;line-height:1;overflow:hidden}
+.icon img{width:100%;height:100%;object-fit:cover}
+
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 48px;margin-top:28px;padding:0;list-style:none}
+.three p{margin-top:6px;color:var(--dim)}
+.rule{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:24px clamp(32px,6vw,88px)}
+#nota{white-space:pre-line;overflow-wrap:anywhere;max-width:65ch}
+ol{padding-left:1.4em;max-width:62ch}
+li+li{margin-top:12px}.three li+li{margin-top:0}
+ol li::marker{font-weight:700}
+#lain{display:grid;margin-top:20px}
+#lain a{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+#lain a:hover h3{text-decoration:underline;text-underline-offset:3px}
+#lain .icon{width:60px;height:60px;font-size:30px}
+footer{border-top:1px solid var(--line);font-size:16px}
+footer.band{padding-block:28px}
+@media(max-width:720px){
+  #hero .in,.two{grid-template-columns:minmax(0,1fr)}
+  .copy{padding-bottom:0}.btn{width:100%}.phone{height:330px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section id="hero" class="band"><div class="in">
+    <div class="copy">
+      <h1 id="nama"></h1>
+      <p id="ayat"></p>
+      <a id="muat" class="btn">Muat turun APK</a>
+      <p id="meta" class="meta" aria-live="polite"></p>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="screen" id="skrin"></div></div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <h2>Apa yang app ini buat</h2>
+    <ul class="three" id="ciri"></ul>
+  </div></section>
+
+  <section class="band rule" id="baru"><div class="in two">
+    <h2>Apa yang baru</h2>
+    <p id="nota"></p>
+  </div></section>
+
+  <section class="band rule"><div class="in two">
+    <h2>Cara pasang</h2>
+    <ol>
+      <li>Buka page ini di telefon Android dan tekan <b>Muat turun APK</b>.</li>
+      <li>Buka fail APK dari notifikasi atau folder Downloads.</li>
+      <li>Kalau Android minta kebenaran, benarkan pelayar anda memasang app, kemudian kembali.</li>
+      <li>Tekan <b>Pasang</b>. Untuk kemas kini, pasang APK baru terus di atas versi lama. Jangan buang app lama dahulu, nanti data dalamnya boleh hilang.</li>
+    </ol>
+  </div></section>
+
+  <section class="band rule" id="lainlain"><div class="in">
+    <h2>App lain</h2>
+    <div id="lain"></div>
+  </div></section>
+</main>
+<footer class="band"><div class="in dim" id="kaki"></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+
+// Pilih teks gelap atau putih supaya sentiasa terbaca atas warna app
+const gelap = hex => {
+  const [r, g, b] = hex.match(/\w\w/g).map(x => { x = parseInt(x, 16) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; });
+  return .2126 * r + .7152 * g + .0722 * b > .18;
+};
+const ikon = a => {
+  const d = el('div', a.ikon ? '' : a.nama[0], 'icon');
+  d.style.setProperty('--c', a.warna);
+  d.style.setProperty('--t', gelap(a.warna) ? '#17171a' : '#fff');
+  if (a.ikon) { const i = el('img'); i.src = a.ikon; i.alt = ''; d.append(i); }
+  return d;
+};
+
+const simpan = {};
+const release = repo => simpan[repo] ??= fetch(`https://api.github.com/repos/${repo}/releases/latest`)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(r => {
+    const f = r.assets.find(x => x.name.toLowerCase().endsWith('.apk'));
+    if (!f) throw new Error('Tiada APK dalam release');
+    return {
+      apk: f.browser_download_url,
+      versi: r.tag_name.replace(/^v/i, ''),
+      saiz: (f.size / 1048576).toFixed(1) + ' MB',
+      tarikh: new Date(r.published_at).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' }),
+      nota: r.body || ''
+    };
+  });
+
+const butiran = (a, d) => {
+  const b = $('muat');
+  if (d.apk) { b.href = d.apk; b.removeAttribute('aria-disabled'); b.textContent = 'Muat turun APK'; }
+  else { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); b.textContent = 'APK belum tersedia'; }
+  $('meta').textContent = [d.versi && 'Versi ' + d.versi, d.saiz, d.tarikh, a.android].filter(Boolean).join(', ');
+  $('nota').textContent = d.nota || '';
+  $('baru').hidden = !d.nota;
+};
+
+let kini;
+const papar = () => {
+  const a = kini = APPS.find(x => '#' + x.id === location.hash) || APPS[0];
+  const s = document.documentElement.style, g = gelap(a.warna);
+  s.setProperty('--app', a.warna);
+  s.setProperty('--on', g ? '#17171a' : '#fff');
+  s.setProperty('--off', g ? '#fff' : '#17171a');
+  document.title = a.nama + ' untuk Android';
+  $('nama').textContent = a.nama;
+  $('ayat').textContent = a.ayat;
+
+  if (a.skrin) { const i = el('img', '', 'shot'); i.src = a.skrin; i.alt = ''; $('skrin').replaceChildren(i); }
+  else $('skrin').replaceChildren(ikon(a), el('b', a.nama));
+
+  $('ciri').replaceChildren(...a.ciri.map(([t, p]) => { const l = el('li'); l.append(el('h3', t), el('p', p)); return l; }));
+
+  $('lainlain').hidden = APPS.length < 2;
+  $('lain').replaceChildren(...APPS.filter(x => x !== a).map(x => {
+    const l = el('a'), t = el('div'); l.href = '#' + x.id;
+    t.append(el('h3', x.nama), el('p', x.ayat, 'dim')); l.append(ikon(x), t); return l;
+  }));
+
+  if (!a.repo) return butiran(a, a);
+  // Sementara menunggu, atau jika GitHub gagal, butang tetap pergi ke halaman release
+  butiran(a, { apk: `https://github.com/${a.repo}/releases/latest` });
+  release(a.repo).then(d => { if (kini === a) butiran(a, d); }).catch(e => { delete simpan[a.repo]; console.warn('GitHub release:', e.message); });
+};
+
+$('kaki').textContent = PEMBANGUN;
+if (EMEL) { const m = el('a', EMEL); m.href = 'mailto:' + EMEL; $('kaki').append(', ', m); }
+addEventListener('hashchange', () => { papar(); scrollTo(0, 0); });
+papar();
+}
+</script>
+</body>
+</html>
